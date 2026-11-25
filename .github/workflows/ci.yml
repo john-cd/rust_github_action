@@ -1,3 +1,17 @@
+# Workflow contract documentation (maintained with the implementation).
+# Workflow contract: rust_github_action / CI.
+# Purpose: Build or exercise the container environment used by this repository.
+# Execution: push, pull_request, workflow_dispatch. Trigger branches/paths below are the
+# authoritative input boundary.
+# Manual operation: use the Actions tab or gh workflow run; input defaults below apply unless
+# explicitly overridden.
+# Run policy: newer runs replace obsolete validation in the same group.
+# Access: workflow token permissions are {"contents": "read"}; job-level overrides below own any
+# elevated access.
+# Maintenance: keep full-SHA action references/tool pins coordinated with Dependabot and the
+# repository configuration. See README.md in this directory for the job map and local validation.
+# End workflow contract documentation.
+
 # TODO Reviewed ??-??-2026.
 
 name: CI
@@ -15,6 +29,9 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  # Job linux-action: Build or exercise the container environment used by this repository.
+  # Container/toolchain validation covers packaging and native dependencies that a host-only
+  # compiler check cannot prove.
   linux-action:
     runs-on: ubuntu-24.04
     timeout-minutes: 30
