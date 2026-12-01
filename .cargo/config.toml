@@ -41,7 +41,7 @@ debug = 0
 inherits = "dev"
 
 
-# Cargo defaults reference (Cargo 1.100.0). Comments only.
+# Cargo defaults reference (Cargo 1.100.1). Comments only.
 #
 # [build]
 # target = <host>

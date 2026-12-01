@@ -29,7 +29,7 @@ Events: `pull_request, push, workflow_dispatch`. Branch/path filters and manual 
 
 | Job  | Runs on / reuse | Dependencies | Guard                             | Main checks or side effects                                                                                                  |
 | ---- | --------------- | ------------ | --------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
-| msrv | "ubuntu-latest" | []           | Successful dependencies (default) | actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1; rustup toolchain install 1.98.1 --profile minimal; Check test_app |
+| msrv | "ubuntu-latest" | []           | Successful dependencies (default) | actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1; rustup toolchain install 1.100.1 --profile minimal; Check test_app |
 
 ### Caches, permissions and failures
 
