@@ -19,8 +19,14 @@ name: Rust minimum version
 
 on:
   pull_request:
+    paths: &rust-inputs
+      - "test_app/**"
+      - ".cargo/**"
+      - "rust-toolchain.toml"
+      - ".github/workflows/rust-msrv.yml"
   push:
     branches: [develop, main]
+    paths: *rust-inputs
   workflow_dispatch:
 
 permissions:

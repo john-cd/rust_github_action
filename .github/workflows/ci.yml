@@ -18,7 +18,19 @@ name: CI
 
 on:
   push:
+    paths: &smoke-inputs
+      - "action.yaml"
+      - "Dockerfile"
+      - "entrypoint.sh"
+      - "compose*.yaml"
+      - ".dockerignore"
+      - ".env"
+      - ".cargo/**"
+      - "test_app/**"
+      - "rust-toolchain.toml"
+      - ".github/workflows/ci.yml"
   pull_request:
+    paths: *smoke-inputs
   workflow_dispatch:
 
 permissions:
