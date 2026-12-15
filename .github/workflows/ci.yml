@@ -62,19 +62,6 @@ jobs:
           project-path: test_app
           output-file-name: smoke-test
 
-      - name: Reject project paths outside the workspace
-        id: reject-escaping-project-path
-        continue-on-error: true
-        uses: ./
-        with:
-          app-name: test_app
-          project-path: ../outside
-
-      - name: Verify project-path validation
-        if: steps.reject-escaping-project-path.outcome != 'failure'
-        run: exit 1
-        shell: bash
-
       - name: Load the saved image and run it
         env:
           ACTION_OUTPUT_FILE_PATH: ${{ steps.build-action.outputs.output_file_path }}
@@ -90,3 +77,47 @@ jobs:
           unzip -p "${ACTION_OUTPUT_FILE_PATH}" - | docker load
           output="$(docker run --rm final-app)"
           test "${output}" = "Hello, world!"
+
+      - name: Create a project directory outside the workspace
+        id: outside-project
+        shell: bash
+        run: |
+          set -euo pipefail
+          outside_path="$(mktemp -d "${RUNNER_TEMP}/outside-project.XXXXXX")"
+          cp "${GITHUB_WORKSPACE}/test_app/Cargo.toml" "${outside_path}/Cargo.toml"
+          relative_path="$(realpath --relative-to="${GITHUB_WORKSPACE}" "${outside_path}")"
+          printf 'relative_path=%s\n' "${relative_path}" >> "${GITHUB_OUTPUT}"
+
+      - name: Reject project paths outside the workspace
+        id: reject-escaping-project-path
+        continue-on-error: true
+        uses: ./
+        with:
+          app-name: test_app
+          project-path: ${{ steps.outside-project.outputs.relative_path }}
+
+      - name: Build with a nonexistent binary name
+        id: failed-build
+        continue-on-error: true
+        uses: ./
+        with:
+          app-name: nonexistent_smoke_test_binary
+          project-path: test_app
+
+      - name: Verify project-path validation
+        env:
+          ESCAPING_PATH_OUTCOME: ${{ steps.reject-escaping-project-path.outcome }}
+          ESCAPING_PATH_VALIDATION: ${{ steps.reject-escaping-project-path.outputs.project_path_validation }}
+          FAILED_BUILD_OUTCOME: ${{ steps.failed-build.outcome }}
+          FAILED_BUILD_VALIDATION: ${{ steps.failed-build.outputs.project_path_validation }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ "${ESCAPING_PATH_OUTCOME}" != failure || "${ESCAPING_PATH_VALIDATION}" != outside_workspace ]]; then
+            echo '::error::Expected the escaping project path to fail workspace containment validation.'
+            exit 1
+          fi
+          if [[ "${FAILED_BUILD_OUTCOME}" != failure || "${FAILED_BUILD_VALIDATION}" != accepted ]]; then
+            echo '::error::Expected the control build to fail after accepting its project path.'
+            exit 1
+          fi

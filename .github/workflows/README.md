@@ -19,9 +19,9 @@ repository-level Actions enable/disable settings remain independent of these tra
 
 Events: `push, pull_request, workflow_dispatch`. Branch/path filters and manual defaults are defined in the linked file.
 
-| Job          | Runs on / reuse | Dependencies | Guard                             | Main checks or side effects                                                                                                                                                           |
-| ------------ | --------------- | ------------ | --------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| linux-action | "ubuntu-24.04"  | []           | Successful dependencies (default) | Check out repository; Set up Docker Buildx; Build and package sample app; Reject project paths outside the workspace; Verify project-path validation; Load the saved image and run it |
+| Job          | Runs on / reuse | Dependencies | Guard                             | Main checks or side effects                                                                                                                                                |
+| ------------ | --------------- | ------------ | --------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| linux-action | "ubuntu-24.04"  | []           | Successful dependencies (default) | Build, save, load, and run the sample app. Verify that an existing directory outside the checkout is rejected and that a build failure occurs with an accepted project path. |
 
 ### [Rust minimum version](rust-msrv.yml)
 

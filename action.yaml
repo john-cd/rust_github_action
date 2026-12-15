@@ -19,6 +19,9 @@ outputs:
   output_file_path:
     description: "Output file path"
     value: ${{ steps.save.outputs.output_file_path }}
+  project_path_validation:
+    description: 'Project path validation result (accepted or outside_workspace when detected)'
+    value: ${{ steps.build.outputs.project_path_validation }}
 runs:
   using: "composite"
   steps:
@@ -35,6 +38,7 @@ runs:
     #     echo "Action path = ${{ github.action_path }}"
     #   shell: bash
     - name: Build the container
+      id: build
       env:
         ACTION_APP_NAME: ${{ inputs.app-name }}
         ACTION_PROJECT_PATH: ${{ inputs.project-path }}
@@ -60,6 +64,7 @@ runs:
           "$workspace_path"|"$workspace_path"/*) ;;
           *)
             echo "::error title=Invalid project-path::Use a Cargo project directory within the checked-out repository." >&2
+            echo 'project_path_validation=outside_workspace' >> "$GITHUB_OUTPUT"
             exit 1
             ;;
         esac
@@ -67,6 +72,7 @@ runs:
           echo "::error title=Invalid project-path::The selected project directory must contain Cargo.toml." >&2
           exit 1
         fi
+        echo 'project_path_validation=accepted' >> "$GITHUB_OUTPUT"
         set -a
         source "$ACTION_PATH/.devcontainer/.env"
         set +a

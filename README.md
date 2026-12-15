@@ -25,6 +25,9 @@ contains Rust code.
 ## Outputs
 
 - output_file_path: output file path
+- project_path_validation: `accepted` after the project path passes validation,
+  `outside_workspace` if the resolved directory is outside the checkout, and
+  empty if the action exits before either result is recorded.
 
 Refer to `action.yaml` for details.
 
