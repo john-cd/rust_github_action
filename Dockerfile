@@ -1,7 +1,10 @@
+# syntax=docker/dockerfile:1
+# check=skip=InvalidDefaultArgInFrom
+
 # TODO Reviewed ??-??-2026.
 
-# syntax=docker/dockerfile:1
 # Dockerfile build inputs are required and supplied by Compose from tracked .devcontainer/.env.
+# Base image versions have no Dockerfile defaults so this file and the action share those pins.
 # From the repo root pass --env-file .devcontainer/.env and add --env-file .devcontainer/.env.local when present.
 # Dockerfile build inputs for rust-github-action.
 
