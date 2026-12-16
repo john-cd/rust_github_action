@@ -7,7 +7,7 @@ set quiet
 
 export CARGO_TERM_QUIET := env("CARGO_TERM_QUIET", "true")
 # Pin the Rustfmt snapshot so formatting checks agree across machines and CI.
-rustfmt_toolchain := env("RUSTFMT_TOOLCHAIN", "nightly-2026-11-16")
+rustfmt_toolchain := env("RUSTFMT_TOOLCHAIN", "nightly-2026-12-16")
 export RUSTFMT_TOOLCHAIN := rustfmt_toolchain
 
 root := replace(source_directory(), "\\", "/")
