@@ -4,7 +4,7 @@
 
 ## Hosted verification
 
-On `develop`, the current head is `acf47804` with the nightly pin. No push-event run is recorded for that head yet; the latest successful [CI](https://github.com/john-cd/rust_github_action/actions/runs/49531378934) is for earlier commit `625fcf80`. The documentation correction below will trigger current-head CI.
+On `develop`, `2a1f5d5` landed the README Docker Compose fixes on top of `acf4780` (nightly pin). Earlier commit `625fcf80` passed [CI](https://github.com/john-cd/rust_github_action/actions/runs/49531378934).
 
 ## Documentation quick win
 
