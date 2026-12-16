@@ -111,26 +111,24 @@ docker compose build
 To test the build stage with the provided `test_app`, use
 
 ```bash
-`-f compose.test.yaml build
+docker compose -f compose.test.yaml build
 ```
 
 To build and run the `final` Docker image using Compose, use
 `compose.final.yaml`:
 
 ```bash
-`-f compose.final.yaml build
-`-f compose.final.yaml up -d
+docker compose -f compose.final.yaml build
+docker compose -f compose.final.yaml up -d
 
 # or simply
-`-f compose.final.yaml up -d --build
+docker compose -f compose.final.yaml up -d --build
 ```
 
 To test the final stage with the provided `test_app`, use
 
 ```bash
-``
-  -f compose.final.yaml `
-  -f compose.test.yaml up -d --build
+docker compose -f compose.final.yaml -f compose.test.yaml up -d --build
 ```
 
 ## References
