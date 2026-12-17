@@ -51,7 +51,6 @@ export RUSTC_WRAPPER := "sccache"
 export CARGO_BUILD_RUSTC_WRAPPER := "sccache"
 export CARGO_INCREMENTAL := "0"
 export SCCACHE_DIR := code_sccache_root
-export SCCACHE_CACHE_SIZE := "45G"
 export SCCACHE_BASEDIRS := sccache_basedirs
 
 [positional-arguments]
@@ -76,7 +75,7 @@ build-env:
     @printf 'CARGO_BUILD_RUSTC_WRAPPER=%s\n' {{quote(CARGO_BUILD_RUSTC_WRAPPER)}}
     @printf 'CARGO_INCREMENTAL=%s\n' {{quote(CARGO_INCREMENTAL)}}
     @printf 'SCCACHE_DIR=%s\n' {{quote(SCCACHE_DIR)}}
-    @printf 'SCCACHE_CACHE_SIZE=%s\n' {{quote(SCCACHE_CACHE_SIZE)}}
+    @printf 'SCCACHE_CACHE_SIZE=%s\n' "${SCCACHE_CACHE_SIZE:-}"
     @printf 'SCCACHE_BASEDIRS=%s\n' {{quote(SCCACHE_BASEDIRS)}}
 
 [windows]

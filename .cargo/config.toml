@@ -18,10 +18,6 @@ incremental = false
 [env]
 SCCACHE_BASEDIRS = { value = ".", relative = true }
 
-[env.SCCACHE_CACHE_SIZE]
-value = "45G"
-force = true
-
 [profile.dev]
 debug = 0
 incremental = false
